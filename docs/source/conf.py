@@ -6,11 +6,11 @@
 # -- Project information
 
 project = 'FraudLabs Pro VB.NET'
-copyright = '2025, FraudLabs Pro'
+copyright = '2026, FraudLabs Pro'
 author = 'FraudLabs Pro'
 
-release = '2.0.5'
-version = '2.0.5'
+release = '2.1.0'
+version = '2.1.0'
 
 # -- General configuration
 

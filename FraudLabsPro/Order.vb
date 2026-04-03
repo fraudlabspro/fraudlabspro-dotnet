@@ -1,5 +1,6 @@
-﻿Imports System.Uri
-Imports System.Security.Cryptography
+﻿Imports System.Security.Cryptography
+Imports System.Text
+Imports System.Uri
 Imports Newtonsoft.Json
 Imports Newtonsoft.Json.Linq
 
@@ -54,6 +55,7 @@ Namespace FraudLabsPro
                     {"email_domain", para.EmailDomain},
                     {"email_hash", Fraudlabspro_Hash(para.EmailAddress)},
                     {"user_phone", para.UserPhone},
+                    {"bill_to", para.BillTo},
                     {"bill_addr", para.BillAddress},
                     {"bill_city", para.BillCity},
                     {"bill_state", para.BillState},
@@ -89,9 +91,8 @@ Namespace FraudLabsPro
             Dim post As String = datastr
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/order/screen"
-            Dim request As New Http
             Dim rawJson As String
-            rawJson = request.PostMethod(url, post)
+            rawJson = HttpHelper.PostMethod(url, post).GetAwaiter().GetResult()
 
             Dim OrderResult As JObject = JsonConvert.DeserializeObject(Of JObject)(rawJson)
             Return OrderResult
@@ -114,9 +115,8 @@ Namespace FraudLabsPro
 
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/order/feedback"
-            Dim request As New Http
             Dim rawJson As String
-            rawJson = request.PostMethod(url, post)
+            rawJson = HttpHelper.PostMethod(url, post).GetAwaiter().GetResult()
 
             Dim OrderResult As JObject = JsonConvert.DeserializeObject(Of JObject)(rawJson)
             Return OrderResult
@@ -136,35 +136,43 @@ Namespace FraudLabsPro
 
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/order/result?" & datastr
-            Dim request As New Http
             Dim rawJson As String
-            rawJson = request.GetMethod(url)
+            rawJson = HttpHelper.GetMethod(url).GetAwaiter().GetResult()
 
             Dim OrderResult As JObject = JsonConvert.DeserializeObject(Of JObject)(rawJson)
             Return OrderResult
         End Function
-        Private Function Fraudlabspro_Hash(s As String) As String
+
+        Private Shared Function Fraudlabspro_Hash(ByVal s As String) As String
+            Dim i As Integer = 0
             Dim hash As String = "fraudlabspro_" + s
-
-            Dim i As Integer
             For i = 1 To 65536
-                hash = SHA1("fraudlabspro_" + hash)
+                hash = ComputeSHA1Hash("fraudlabspro_" + hash)
             Next
-            Return hash
+            Using mysha = SHA256.Create()
+                Dim inputBytes As Byte() = Encoding.UTF8.GetBytes(hash)
+                Dim hashBytes As Byte() = mysha.ComputeHash(inputBytes)
+
+                Dim hash2 As New StringBuilder()
+                For Each b As Byte In hashBytes
+                    hash2.AppendFormat("{0:x2}", b)
+                Next
+                Return hash2.ToString()
+            End Using
         End Function
-        Private Function SHA1(s As String) As String
-            Dim sha As New SHA1CryptoServiceProvider
-            Dim bytes() As Byte
+
+        Private Shared Function ComputeSHA1Hash(ByVal s As String) As String
             Dim x As String = ""
+            Using mysha = SHA1.Create()
+                Dim inputBytes As Byte() = Encoding.ASCII.GetBytes(s)
+                Dim hashBytes As Byte() = mysha.ComputeHash(inputBytes)
 
-            bytes = Text.Encoding.ASCII.GetBytes(s)
-            bytes = sha.ComputeHash(bytes)
-
-            For Each b As Byte In bytes
-                x += b.ToString("x2")
-            Next
-
-            Return x
+                Dim hash1 As New StringBuilder()
+                For Each b As Byte In hashBytes
+                    hash1.AppendFormat("{0:x2}", b)
+                Next
+                Return hash1.ToString()
+            End Using
         End Function
     End Class
 End Namespace

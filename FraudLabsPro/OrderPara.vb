@@ -13,6 +13,7 @@
         Private Email As String = ""
         Private Email_Domain As String = ""
         Private User_Phone As String = ""
+        Private Bill_To As String = ""
         Private Bill_Address As String = ""
         Private Bill_City As String = ""
         Private Bill_State As String = ""
@@ -127,6 +128,14 @@
             End Get
             Set(value As String)
                 User_Phone = value
+            End Set
+        End Property
+        Public Property BillTo() As String
+            Get
+                Return Bill_To
+            End Get
+            Set(value As String)
+                Bill_To = value
             End Set
         End Property
         Public Property BillAddress() As String

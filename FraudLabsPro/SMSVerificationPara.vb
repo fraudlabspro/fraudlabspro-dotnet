@@ -1,7 +1,7 @@
 ﻿Namespace FraudLabsPro
     Public Class SMSVerificationPara
         Private ReadOnly Fmt As String = "json"
-        Private transaction_ID As String = ""
+        Private Transaction_ID As String = ""
         Private OTPCode As String = ""
         Private ID_Type As String = ""
         Public Source As String = "sdk-net"
@@ -12,10 +12,10 @@
         End Property
         Public Property TransactionID() As String
             Get
-                Return transaction_ID
+                Return Transaction_ID
             End Get
             Set(value As String)
-                transaction_ID = value
+                Transaction_ID = value
             End Set
         End Property
         Public Property OTP() As String

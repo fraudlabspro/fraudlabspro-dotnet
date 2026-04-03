@@ -23,9 +23,8 @@ Namespace FraudLabsPro
             Dim post As String = datastr
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/verification/send"
-            Dim request As New Http
             Dim rawJson As String
-            rawJson = request.PostMethod(url, post)
+            rawJson = HttpHelper.PostMethod(url, post).GetAwaiter().GetResult()
 
             Dim SMSVerificationResult As JObject = JsonConvert.DeserializeObject(Of JObject)(rawJson)
             Return SMSVerificationResult
@@ -45,9 +44,8 @@ Namespace FraudLabsPro
             Dim datastr As String = String.Join("&", data.[Select](Function(x) x.Key & "=" & EscapeDataString(x.Value)).ToArray())
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/verification/result?key=" & apikey & "&" & datastr
-            Dim request As New Http
             Dim rawJson As String
-            rawJson = request.GetMethod(url)
+            rawJson = HttpHelper.GetMethod(url).GetAwaiter().GetResult()
 
             Dim SMSVerificationResult As JObject = JsonConvert.DeserializeObject(Of JObject)(rawJson)
             Return SMSVerificationResult

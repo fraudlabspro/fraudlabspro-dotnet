@@ -3,11 +3,11 @@
   <PropertyGroup>
     <RootNamespace>FraudLabsPro</RootNamespace>
     <TargetFrameworks>netstandard2.0;net472;net48;net481;net5.0;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
-    <Version>2.0.5</Version>
+    <Version>2.1.0</Version>
     <Authors>FraudLabsPro.com</Authors>
     <Description>FraudLabs Pro service screens credit card transactions for online frauds. It increases e-commerce merchant profits by reduces chargeback, improves operation efficiency and provides business intelligence. Merchants can investigate all complex, high-risk orders in a simple way by using merchant administrative interface.</Description>
     <PackageTags>fraud fraudlabspro</PackageTags>
-    <PackageReleaseNotes>Updated for compatibility with .NET 10</PackageReleaseNotes>
+    <PackageReleaseNotes>Added Payment Feedback API</PackageReleaseNotes>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>flp-logo-square-128.png</PackageIcon>
@@ -15,12 +15,14 @@
     <Product>FraudLabs Pro .NET SDK</Product>
     <RepositoryUrl>https://github.com/fraudlabspro/fraudlabspro-dotnet.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <Copyright>Copyright 2025 FraudLabsPro.com</Copyright>
+    <Copyright>Copyright 2026 FraudLabsPro.com</Copyright>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <ImportedNamespaces>System.Net.Http=False,Microsoft.VisualBasic=True,System=True,System.Collections=True,System.Collections.Generic=True,System.Diagnostics=True,System.Linq=True,System.Xml.Linq=True,System.Threading.Tasks=True,FraudLabsPro=True</ImportedNamespaces>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.Net.Http" Version="4.3.4" />
   </ItemGroup>
 
   <ItemGroup>
@@ -32,6 +34,10 @@
       <Pack>True</Pack>
       <PackagePath></PackagePath>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Import Include="System.Net.Http" />
   </ItemGroup>
 
 </Project>

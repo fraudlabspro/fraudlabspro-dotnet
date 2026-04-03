@@ -426,3 +426,37 @@ Module Program
     End Sub
 End Module
 ```
+
+### Report Payment Gateway Feedback
+
+You can report payment gateway feedback as below:
+
+```vb.net
+Imports FraudLabsPro.FraudLabsPro
+Imports Newtonsoft.Json
+
+Module Program
+    Sub Main()
+        'Configure FraudLabs Pro API KEY
+        FraudLabsProConfig.APIKey = "YOUR_API_KEY"
+
+        'Payment Feedback API
+        Dim PaymentFeedback As New Payment
+
+        'Set Payment Feedback parameter
+        Dim PaymentParam As New PaymentPara With {
+            .EmailAddress = "hh5566@gmail.com",
+            .Status = "declined",
+            .Message = "Call Issuer. Pick Up Card. (2047)",
+            .FraudLabsProID = "20260131-O263CR"
+        }
+
+        Dim result = PaymentFeedback.Feedback(PaymentParam)
+
+        'pretty-print JSON
+        'Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented))
+
+        Console.WriteLine("result: " & result("result").ToString)
+    End Sub
+End Module
+```
