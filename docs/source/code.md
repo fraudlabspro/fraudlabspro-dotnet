@@ -107,7 +107,6 @@ Retrieve geolocation information for an IP address.
 | LastName       | string  | (optional) User's last name. |
 | FirstName      | string  | (optional) User's first name. |
 | UserName        | string  | User's username.                                             |
-| Password        | string  | User's password.                                             |
 | EmailAddress           | string  | (optional) User's email address.                                        |
 | UserPhone           | string  | (optional) User's phone number.                                         |
 | BillAddress       | string  | (optional) Street address of billing address. |
@@ -122,11 +121,11 @@ Retrieve geolocation information for an IP address.
 | ShippingState      | string  | (optional) State of shipping address. It supports state codes, e.g. NY - New York, for state or province of United States or Canada. |
 | ShippingCountry    | string  | (optional) Country of shipping address. It requires the input of ISO-3166 alpha-2 country code, e.g. US for United States. |
 | ShippingZIPCode   | string  | (optional) Postal or ZIP code of shipping address. |
+| ShippingMethod   | string  | (optional) Shipping method. Valid values: standard_delivery \| local_pickup |
 | CardNumber          | string  | (optional) Billing credit card number or BIN number.                    |
 | AvsResult             | string  | (optional) The single character AVS result returned by the credit card processor. |
 | CvvResult             | string  | (optional) The single character CVV2 result returned by the credit card processor.<br/> This is not for the input of the actual CVV code from the back of the credit card. |
 | UserOrderID   | string  | (optional) Merchant identifier to uniquely identify a transaction. It supports<br/> maximum of 15 characters user order id input. |
-| UserOrderMemo          | string        | (optional) Merchant description of an order transaction. It supports maximum of 200 characters. |
 | Amount          | float | (optional) Amount of the transaction. |
 | Quantity        | integer | (optional) Total quantity of the transaction. |
 | Currency        | string  | (optional) Currency code used in the transaction. It requires the input of<br/> ISO-4217 (3 characters) currency code, e.g. USD for US Dollar. |

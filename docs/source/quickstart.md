@@ -36,7 +36,6 @@ Module Program
             .CardNumber = "4556553172971283",
             .UserPhone = "561-628-8674",
             .UserOrderID = "67398",
-            .UserOrderMemo = "Online shop",
             .Amount = "119.98",
             .Quantity = "2",
             .Currency = "USD",
@@ -49,7 +48,8 @@ Module Program
             .ShippingCity = "Tampa",
             .ShippingState = "FL",
             .ShippingZIPCode = "33602",
-            .ShippingCountry = "US"
+            .ShippingCountry = "US",
+            .ShippingMethod = Order.ShippingMethods.STANDARD_DELIVERY
         }
 
         'ScreenOrder API

@@ -17,9 +17,11 @@ Namespace FraudLabsPro
                     {"status", para.Status},
                     {"message", para.Message},
                     {"fraudlabspro_id", para.FraudLabsProID}
-                }
+            }
 
-            Dim datastr As String = String.Join("&", data.[Select](Function(x) x.Key & "=" & EscapeDataString(x.Value)).ToArray())
+            ' no longer initializing the params, so we'll skip null params, if user pass in blank strings, we'll accept as params
+            Dim datastr As String = String.Join("&", data.Where(Function(x) x.Value IsNot Nothing).Select(Function(x) x.Key & "=" & EscapeDataString(x.Value)))
+
             Dim post As String = datastr
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/payment/feedback"

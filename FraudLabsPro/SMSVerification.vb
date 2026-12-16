@@ -1,6 +1,7 @@
 ﻿Imports System.Uri
 Imports Newtonsoft.Json
 Imports Newtonsoft.Json.Linq
+Imports System.Globalization
 
 Namespace FraudLabsPro
     Public Class SMSVerification
@@ -16,10 +17,12 @@ Namespace FraudLabsPro
                     {"tel", para.Tel},
                     {"country_code", para.CountryCode},
                     {"mesg", para.Message},
-                    {"otp_timeout", para.OtpTimeout}
-                }
+                    {"otp_timeout", If(para.OtpTimeout.HasValue, para.OtpTimeout.Value.ToString(CultureInfo.InvariantCulture), Nothing)}
+            }
 
-            Dim datastr As String = String.Join("&", data.[Select](Function(x) x.Key & "=" & EscapeDataString(x.Value)).ToArray())
+            ' no longer initializing the params, so we'll skip null params, if user pass in blank strings, we'll accept as params
+            Dim datastr As String = String.Join("&", data.Where(Function(x) x.Value IsNot Nothing).Select(Function(x) x.Key & "=" & EscapeDataString(x.Value)))
+
             Dim post As String = datastr
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/verification/send"
@@ -40,8 +43,11 @@ Namespace FraudLabsPro
                     {"format", format},
                     {"tran_id", transactionid},
                     {"otp", otp}
-                }
-            Dim datastr As String = String.Join("&", data.[Select](Function(x) x.Key & "=" & EscapeDataString(x.Value)).ToArray())
+            }
+
+            ' no longer initializing the params, so we'll skip null params, if user pass in blank strings, we'll accept as params
+            Dim datastr As String = String.Join("&", data.Where(Function(x) x.Value IsNot Nothing).Select(Function(x) x.Key & "=" & EscapeDataString(x.Value)))
+
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/verification/result?key=" & apikey & "&" & datastr
             Dim rawJson As String

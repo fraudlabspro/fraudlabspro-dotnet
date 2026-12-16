@@ -3,6 +3,7 @@ Imports System.Text
 Imports System.Uri
 Imports Newtonsoft.Json
 Imports Newtonsoft.Json.Linq
+Imports System.Globalization
 
 Namespace FraudLabsPro
     'FraudLabsPro Order Class
@@ -16,19 +17,24 @@ Namespace FraudLabsPro
         End Structure
         'Payment Methods
         Structure PaymentMethods
-            Const CREDIT_CARD = "CREDITCARD"
-            Const PAYPAL = "PAYPAL"
-            Const CASH_ON_DELIVERY = "COD"
-            Const BANK_DEPOSIT = "BANKDEPOSIT"
-            Const GIFT_CARD = "GIFTCARD"
-            Const CRYPTO = "CRYPTO"
-            Const WIRE_TRANSFER = "WIRED"
-            Const OTHERS = "OTHERS"
+            Const CREDIT_CARD = "creditcard"
+            Const PAYPAL = "paypal"
+            Const CASH_ON_DELIVERY = "cod"
+            Const BANK_DEPOSIT = "bankdeposit"
+            Const GIFT_CARD = "giftcard"
+            Const CRYPTO = "crypto"
+            Const WIRE_TRANSFER = "wired"
+            Const OTHERS = "others"
         End Structure
-        'ID Types       
+        'ID Types
         Structure IDTypes
             Const FLP_ID = "fraudlabspro_id"
             Const ORDER_ID = "user_order_id"
+        End Structure
+        'Shipping Methods
+        Structure ShippingMethods
+            Const STANDARD_DELIVERY = "standard_delivery"
+            Const LOCAL_PICKUP = "local_pickup"
         End Structure
 
         'Screen Order API
@@ -49,8 +55,7 @@ Namespace FraudLabsPro
                     {"ip", para.IPAddress},
                     {"first_name", para.FirstName},
                     {"last_name", para.LastName},
-                    {"username_hash", Fraudlabspro_Hash(para.Username)},
-                    {"password_hash", Fraudlabspro_Hash(para.Password)},
+                    {"username", para.Username},
                     {"email", para.EmailAddress},
                     {"email_domain", para.EmailDomain},
                     {"email_hash", Fraudlabspro_Hash(para.EmailAddress)},
@@ -62,9 +67,8 @@ Namespace FraudLabsPro
                     {"bill_zip_code", para.BillZIPCode},
                     {"bill_country", para.BillCountry},
                     {"user_order_id", para.UserOrderID},
-                    {"user_order_memo", para.UserOrderMemo},
-                    {"amount", para.Amount},
-                    {"quantity", para.Quantity},
+                    {"amount", If(para.Amount.HasValue, para.Amount.Value.ToString(CultureInfo.InvariantCulture), Nothing)},
+                    {"quantity", If(para.Quantity.HasValue, para.Quantity.Value.ToString(), Nothing)},
                     {"currency", para.Currency},
                     {"department", para.Department},
                     {"payment_gateway", para.PaymentGateway},
@@ -80,14 +84,17 @@ Namespace FraudLabsPro
                     {"ship_state", para.ShippingState},
                     {"ship_zip_code", para.ShippingZIPCode},
                     {"ship_country", para.ShippingCountry},
+                    {"ship_method", para.ShippingMethod},
                     {"items", para.Items},
                     {"coupon_code", para.CouponCode},
                     {"coupon_amount", para.CouponAmount},
                     {"coupon_type", para.CouponType},
                     {"flp_checksum", para.FLPCheckSum}
-                }
+            }
 
-            Dim datastr As String = String.Join("&", data.[Select](Function(x) x.Key & "=" & EscapeDataString(x.Value)).ToArray())
+            ' no longer initializing the params, so we'll skip null params, if user pass in blank strings, we'll accept as params
+            Dim datastr As String = String.Join("&", data.Where(Function(x) x.Value IsNot Nothing).Select(Function(x) x.Key & "=" & EscapeDataString(x.Value)))
+
             Dim post As String = datastr
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/order/screen"
@@ -107,10 +114,13 @@ Namespace FraudLabsPro
                 {"source", para.Source},
                 {"source_version", FraudLabsProConfig.Version},
                 {"id", para.ID},
-                {"action", para.Action}
+                {"action", para.Action},
+                {"note", para.Note}
             }
 
-            Dim datastr As String = String.Join("&", data.[Select](Function(x) x.Key & "=" & EscapeDataString(x.Value)).ToArray())
+            ' no longer initializing the params, so we'll skip null params, if user pass in blank strings, we'll accept as params
+            Dim datastr As String = String.Join("&", data.Where(Function(x) x.Value IsNot Nothing).Select(Function(x) x.Key & "=" & EscapeDataString(x.Value)))
+
             Dim post As String = datastr
 
             Dim url As String
@@ -132,7 +142,8 @@ Namespace FraudLabsPro
                 {"id_type", para.IDType}
             }
 
-            Dim datastr As String = String.Join("&", data.[Select](Function(x) x.Key & "=" & EscapeDataString(x.Value)).ToArray())
+            ' no longer initializing the params, so we'll skip null params, if user pass in blank strings, we'll accept as params
+            Dim datastr As String = String.Join("&", data.Where(Function(x) x.Value IsNot Nothing).Select(Function(x) x.Key & "=" & EscapeDataString(x.Value)))
 
             Dim url As String
             url = "https://api.fraudlabspro.com/v2/order/result?" & datastr
@@ -144,6 +155,10 @@ Namespace FraudLabsPro
         End Function
 
         Private Shared Function Fraudlabspro_Hash(ByVal s As String) As String
+            If String.IsNullOrWhiteSpace(s) Then
+                Return Nothing
+            End If
+
             Dim i As Integer = 0
             Dim hash As String = "fraudlabspro_" + s
             For i = 1 To 65536

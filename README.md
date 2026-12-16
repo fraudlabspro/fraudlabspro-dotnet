@@ -23,8 +23,8 @@ For installation instructions, usage, and code examples, refer to the [Developer
 
 #### Payment Method
 
-| Payment Method                       |
-| ------------------------------------ |
+| Payment Method                        |
+| ------------------------------------- |
 | Order.PaymentMethods.CREDIT_CARD      |
 | Order.PaymentMethods.PAYPAL           |
 | Order.PaymentMethods.CASH_ON_DELIVERY |
@@ -34,12 +34,18 @@ For installation instructions, usage, and code examples, refer to the [Developer
 | Order.PaymentMethods.WIRE_TRANSFER    |
 | Order.PaymentMethods.OTHERS           |
 
+#### Shipping Method
+
+| Shipping Method                         |
+| --------------------------------------- |
+| Order.ShippingMethods.STANDARD_DELIVERY |
+| Order.ShippingMethods.LOCAL_PICKUP      |
 
 
 #### Feedback Status
 
-| Feedback Status                      | Description                                 |
-| ------------------------------------ | ------------------------------------------- |
+| Feedback Status               | Description                                 |
+| ----------------------------- | ------------------------------------------- |
 | Order.Action.APPROVE          | Approves an order that under review status. |
 | Order.Action.REJECT           | Rejects an order than under review status.  |
 | Order.Action.REJECT_BLACKLIST | Rejects and blacklists an order.            |

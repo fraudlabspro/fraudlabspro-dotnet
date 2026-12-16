@@ -9,8 +9,8 @@ project = 'FraudLabs Pro VB.NET'
 copyright = '2026, FraudLabs Pro'
 author = 'FraudLabs Pro'
 
-release = '2.1.0'
-version = '2.1.0'
+release = '3.0.0'
+version = '3.0.0'
 
 # -- General configuration
 
