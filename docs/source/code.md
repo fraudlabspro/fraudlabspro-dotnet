@@ -122,7 +122,7 @@ Retrieve geolocation information for an IP address.
 | ShippingCountry    | string  | (optional) Country of shipping address. It requires the input of ISO-3166 alpha-2 country code, e.g. US for United States. |
 | ShippingZIPCode   | string  | (optional) Postal or ZIP code of shipping address. |
 | ShippingMethod   | string  | (optional) Shipping method. Valid values: standard_delivery \| local_pickup |
-| CardNumber          | string  | (optional) Billing credit card number or BIN number.                    |
+| CardHash          | string  | (optional) Hash of credit card number.                    |
 | AvsResult             | string  | (optional) The single character AVS result returned by the credit card processor. |
 | CvvResult             | string  | (optional) The single character CVV2 result returned by the credit card processor.<br/> This is not for the input of the actual CVV code from the back of the credit card. |
 | UserOrderID   | string  | (optional) Merchant identifier to uniquely identify a transaction. It supports<br/> maximum of 15 characters user order id input. |

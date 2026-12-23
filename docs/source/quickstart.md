@@ -33,7 +33,6 @@ Module Program
             .BillState = "FL",
             .BillCountry = "US",
             .BillZIPCode = "33401",
-            .CardNumber = "4556553172971283",
             .UserPhone = "561-628-8674",
             .UserOrderID = "67398",
             .Amount = "119.98",

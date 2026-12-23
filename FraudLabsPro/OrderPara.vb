@@ -5,11 +5,11 @@ Namespace FraudLabsPro
         Private ReadOnly Fmt As String = "json"
         Private Email As String
         Private Email_Domain As String
-        Private Card_Number As String
         Private Bin_No As String
         Private ReadOnly Src As String = "sdk-net"
 
         'Screen Order GetSet
+        Public Property CardHash As String
         Public Property FLPCheckSum As String
         Public Property IPAddress As String
         Public Property FirstName As String
@@ -66,27 +66,6 @@ Namespace FraudLabsPro
         Public Property Department As String
         Public Property PaymentGateway As String
         Public Property PaymentMode As String
-        Public Property CardNumber() As String
-            Get
-                Return Card_Number
-            End Get
-            Set(value As String)
-                If String.IsNullOrWhiteSpace(value) Then
-                    ' unlike other strings, there is no point passing in empty string
-                    Card_Number = Nothing
-                    Bin_No = Nothing
-                Else
-                    ' Remove all non-digit characters
-                    Dim digitsOnly As String = Regex.Replace(value, "\D", "")
-
-                    Card_Number = digitsOnly
-
-                    If Not String.IsNullOrWhiteSpace(Card_Number) Then
-                        BinNo = Card_Number.Substring(0, 6) ' using the public property BinNo to trigger the BIN checking
-                    End If
-                End If
-            End Set
-        End Property
         Public Property BinNo() As String
             Get
                 Return Bin_No

@@ -74,7 +74,7 @@ Namespace FraudLabsPro
                     {"payment_gateway", para.PaymentGateway},
                     {"payment_mode", para.PaymentMode},
                     {"bin_no", para.BinNo},
-                    {"card_hash", Fraudlabspro_Hash(para.CardNumber)},
+                    {"card_hash", para.CardHash},
                     {"avs_result", para.AvsResult},
                     {"cvv_result", para.CvvResult},
                     {"ship_first_name", para.ShippingFirstName},
